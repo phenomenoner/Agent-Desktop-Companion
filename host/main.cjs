@@ -43,7 +43,8 @@ if (!app.requestSingleInstanceLock()) {
     pass = {},
     layout = {},
     visible = {};
-  let tray,
+  let studio,
+    tray,
     panel,
     store,
     selected = 'ahc',
@@ -224,12 +225,13 @@ if (!app.requestSingleInstanceLock()) {
     });
     roles.set(w.webContents, role);
     if (testing)
-      w.webContents.on('console-message', (_, details) => {
+      w.webContents.on('console-message', (details) => {
         if (details.level === 'error')
           fs.appendFileSync('.build/window-errors.log', role + ' ' + details.message + '\\n');
       });
     w.webContents.on('did-finish-load', () => {
       petFrames.delete(role);
+      if (studio) (role === 'panel' ? agents : [role]).forEach((a) => studio.push(w.webContents, a));
       sync();
     });
     w.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
@@ -285,6 +287,7 @@ if (!app.requestSingleInstanceLock()) {
       invalidate();
       open(data);
     }
+    if (type === 'studio') return studio.open(selected);
     if (type === 'hide') {
       panel.hide();
       invalidate();
@@ -307,6 +310,7 @@ if (!app.requestSingleInstanceLock()) {
       invalidate();
       live[a].close();
       live[a] = next;
+      studio.refresh(a);
       sync();
       await refresh(a, true);
       return true;
@@ -401,6 +405,7 @@ if (!app.requestSingleInstanceLock()) {
   });
   app.on('before-quit', () => {
     exiting = true;
+    studio?.close();
     voice.cancel();
     globalShortcut.unregisterAll();
     every((a) => live[a]?.close());
@@ -414,6 +419,18 @@ if (!app.requestSingleInstanceLock()) {
       Menu.setApplicationMenu(null);
       const userData = app.getPath('userData');
       store = database(userData, safeStorage);
+      studio = require('./studio.cjs')({
+        userData,
+        config,
+        testing,
+        locked: () => locked || exiting,
+        notify: (a, push) => {
+          for (const [wc, role] of roles)
+            if (!wc.isDestroyed() && (role === 'panel' || role === a)) push(wc, a);
+          sync();
+        },
+      });
+      every((a) => studio.read(a));
       const prefs = store.get().preferences || {};
       quiet = !!prefs.quiet;
       const area = screen.getPrimaryDisplay().workArea;
@@ -470,6 +487,7 @@ if (!app.requestSingleInstanceLock()) {
       if (!testing) open(selected);
       const lock = () => {
         locked = true;
+        studio.close();
         panel.hide();
         invalidate();
       };
@@ -482,6 +500,7 @@ if (!app.requestSingleInstanceLock()) {
       powerMonitor.on('lock-screen', lock);
       powerMonitor.on('unlock-screen', wake);
       powerMonitor.on('suspend', () => {
+        studio.close();
         panel.hide();
         invalidate();
       });
@@ -507,7 +526,9 @@ if (!app.requestSingleInstanceLock()) {
       if (testing) {
         const api = { panel, pets, lock, wake, sync, report };
         setTimeout(() => app.exit(1), 45000).unref();
-        await require('../tests/desktop.cjs')(api);
+        if (process.argv.includes('--studio-test'))
+          await require('../tests/studio.cjs')({ ...api, studio });
+        else await require('../tests/desktop.cjs')(api);
         app.quit();
       }
     })

@@ -1,12 +1,13 @@
 {
   "name": "agent-desktop-companion",
-  "version": "0.7.0",
-  "description": "A Windows desktop client for AHC and Hermes with animated task status, approvals and an offline demo.",
+  "version": "1.0.0",
+  "description": "Create custom animated Windows desktop companions from identity files and artwork for AHC and Hermes.",
   "private": true,
   "main": "host/main.cjs",
   "scripts": {
     "start": "electron .",
     "test": "node --test tests/*.test.cjs",
+    "test:studio": "electron . --adc-test --studio-test",
     "smoke": "electron . --adc-test",
     "test:preview": "electron tests/preview.cjs"
   },

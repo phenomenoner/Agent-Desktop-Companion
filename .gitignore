@@ -17,3 +17,5 @@ evidence/
 Thumbs.db
 .vscode/
 .idea/
+*.companion
+*.dat

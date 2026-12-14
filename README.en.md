@@ -2,7 +2,7 @@
 
 # Agent Desktop Companion · 伴桌
 
-**Bring AHC and Hermes to your Windows desktop.** Follow progress out of the corner of your eye. When an agent needs a decision, click its character to pick up the conversation.
+**Bring your own agent to the Windows desktop.** Turn identity files and reference art into a personal companion that reacts to AHC and Hermes.
 
 ![Animated desktop characters show AHC and Hermes working and waving on completion](docs/media/companion.gif)
 
@@ -12,6 +12,18 @@
   <a href="docs/connections.en.md">Connect your agents</a>　·　
   <a href="LICENSE">MIT license</a>
 </p>
+
+## Make the character your own
+
+Open **創作室** (Studio) from the panel. Start with a name and a reference image. Compare the face and proportions side by side, preview a wave or a writing pose, then apply the character to AHC or Hermes.
+
+[![Companion Studio showing the reference and eight poses](docs/media/studio.png)](docs/studio.en.md)
+
+- **Start with one image.** Import identity fields or type a name. A single illustration stays still while the task label updates.
+- **Add motion.** Load eight sample poses, import your own, or use a compatible image service to approve a draft and generate additional frames. Generation requires your own service and may incur charges.
+- **Take it with you.** Export a `.companion` file and leave your connection settings and conversations on your machine.
+
+[Follow the illustrated character workflow →](docs/studio.en.md)
 
 ## Stay in the flow
 
@@ -67,7 +79,7 @@ Click × to tuck the panel away. Use **復原兩個角色** in the tray menu or 
 | Write your own offline interaction | [Demo script](host/demo.cjs) |
 | Explore how agents report progress | [AHC](host/ahc.cjs) · [Hermes](host/hermes.cjs) · [Sessions](host/session.cjs) |
 
-On Windows, run `npm test` for adapters, state and speech, `npm run smoke` for both desktop interactions and `npm run test:preview` for the bilingual animation preview. Tests use local fixtures and require no production account. Speech features need Windows PowerShell, System.Speech and matching language resources.
+On Windows, run `npm test` for adapters, state and speech, `npm run smoke` for both desktop interactions and `npm run test:preview` for the bilingual animation preview. Run `npm run test:studio` for character packages, switching and the simulated image service. Tests use local fixtures and require no production account. Speech features need Windows PowerShell, System.Speech and matching language resources.
 
 ## Show us your desktop
 

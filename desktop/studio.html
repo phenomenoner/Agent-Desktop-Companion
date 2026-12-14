@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none';style-src 'self';script-src 'self';img-src 'self' data:;base-uri 'none';form-action 'none'"
+    />
+    <title>伴桌 · 桌伴創作室</title>
+    <link rel="stylesheet" href="art.css" />
+    <link rel="stylesheet" href="studio.css" />
+    <script defer src="art.js"></script>
+    <script defer src="images.js"></script>
+    <script defer src="studio.js"></script>
+  </head>
+  <body>
+    <header>
+      <div><b>✦　桌伴創作室</b><small>COMPANION STUDIO</small></div>
+      <div class="row"><span id="target"></span><button id="targetBtn">切換服務</button></div>
+    </header>
+    <main>
+      <aside>
+        <div class="headline">
+          <div>
+            <small>LIVE PREVIEW</small>
+            <h1 id="title">我的桌伴</h1>
+          </div>
+          <div id="face"></div>
+        </div>
+        <section id="stage">
+          <div id="empty">
+            ＋
+            <p>從一張喜歡的圖開始</p>
+          </div>
+          <div id="actor"></div>
+          <img id="compare" hidden alt="主參考" /><small id="poseLabel">待命</small>
+        </section>
+        <div class="row">
+          <select id="play" aria-label="預覽動作">
+            <option value="idle">待命與眨眼</option>
+            <option value="thinking">思考</option>
+            <option value="working">工作</option>
+            <option value="waiting">等待回覆</option>
+            <option value="listening">聆聽</option>
+            <option value="speaking">說話</option>
+            <option value="done">完成</option>
+            <option value="offline">離線</option></select
+          ><button id="replay">重播</button
+          ><button id="compareBtn" aria-pressed="false">原圖對照</button>
+        </div>
+        <div id="summary"></div>
+      </aside>
+      <div class="editor">
+        <nav>
+          <button data-tab="identity" aria-pressed="true">01　身分</button
+          ><button data-tab="motion">02　動作</button><button data-tab="generate">03　AI 製作</button
+          ><button data-tab="shelf">角色庫</button>
+        </nav>
+        <section id="identity" class="page">
+          <h2>想讓誰住進桌面？</h2>
+          <p>選取自己的檔案，或直接填寫。匯入只擷取顯示資料，不執行指令，也不會改寫 Agent。</p>
+          <div class="row">
+            <button data-open="text">匯入身分檔</button
+            ><span class="hint">IDENTITY.md、SOUL.md、AGENTS.md、JSON</span>
+          </div>
+          <input id="text" type="file" accept=".md,.txt,.json" hidden multiple />
+          <div id="candidates"></div>
+          <label>顯示名稱 <input id="name" maxlength="40" placeholder="桌面上顯示的名字" /></label
+          ><button id="monogram">用名字製作圖示</button>
+          <label
+            >本機簡介與別名
+            <textarea id="info" maxlength="600" rows="2" placeholder="選填，僅留在本機角色庫"></textarea>
+          </label>
+          <h3>形象設定圖 <small>CANONICAL</small></h3>
+          <div id="references"></div>
+          <dialog id="crop">
+            <h3>裁出要使用的角色</h3>
+            <p>調整四個邊界，虛線框內的區域將取代這張參考圖。原始檔案保持不變。</p>
+            <canvas id="region"></canvas>
+            <div class="pair">
+              <label>左界<input type="range" id="left" value="0" max="99" /></label>
+              <label>右界<input type="range" id="right" value="100" min="1" /></label>
+              <label>上界<input type="range" id="top" value="0" max="99" /></label>
+              <label>下界<input type="range" id="bottom" value="100" min="1" /></label>
+            </div>
+            <div class="row">
+              <button id="cancelCrop">取消</button
+              ><button id="doCrop" class="accent">使用框選區域</button>
+            </div>
+          </dialog>
+          <div class="row">
+            <button data-open="refs" class="accent">＋ 加入參考圖</button
+            ><button id="useRef">以主圖建立立繪</button>
+          </div>
+          <input id="refs" type="file" accept="image/png,image/jpeg" hidden multiple />
+          <p>
+            第一張會直接成為待命畫格。最多四張，可指定主圖、側面、服裝或細節。選擇動作分頁微調，或由 AI
+            製作全身定稿。
+          </p>
+          <label
+            >保留哪些特徵
+            <textarea
+              id="traits"
+              maxlength="500"
+              rows="2"
+              placeholder="例如左側分短髮、深棕瞳、銀色耳環"
+            ></textarea>
+          </label>
+        </section>
+        <section class="page" id="motion" hidden>
+          <h2>八個姿勢，一套動作</h2>
+          <p>選一格匯入完整姿勢，或載入 4 × 2 等分圖集。留白的格子沿用待命圖。用左側動作選單試播。</p>
+          <div id="poses"></div>
+          <div class="row">
+            <button data-open="single">替換所選格</button><button data-open="sheet">匯入圖集</button
+            ><button id="remove">移除此格</button>
+          </div>
+          <input id="single" type="file" accept="image/png,image/jpeg" hidden /><input
+            id="sheet"
+            type="file"
+            accept="image/png,image/jpeg"
+            hidden
+          />
+          <h3 id="editLabel">調整取景</h3>
+          <div class="row">
+            <label class="inline"><input type="checkbox" id="cut" /> 去除相近的邊緣底色</label
+            ><button id="align">重新對齊</button>
+          </div>
+          <div class="pair">
+            <label>去背容差<input id="tolerance" type="range" min="3" max="100" value="28" /></label>
+            <label>腳底高度<input type="range" id="foot" min="740" max="896" value="872" /></label>
+            <label>臉部水平<input type="range" id="fx" min="0" max="512" /></label>
+            <label>臉部垂直<input type="range" id="fy" min="0" max="896" /></label>
+            <label>臉框大小<input type="range" id="size" min="32" max="512" /></label>
+            <label>人物水平<input type="range" id="shift" min="-100" max="100" value="0" /></label>
+          </div>
+          <p>去背適合純色背景。複雜場景請改用透明 PNG。調整腳底、水平或去背後按「重新對齊」。</p>
+          <details>
+            <summary>使用其他繪圖工具</summary>
+            <p>
+              把主圖與下列描述交給繪圖工具，取得兩排、每排四個姿勢的透明
+              PNG，再匯入圖集。每格須包含完整頭髮和雙腳。
+            </p>
+            <textarea readonly id="brief" rows="5"></textarea>
+          </details>
+        </section>
+        <section class="page" id="generate" hidden>
+          <h2>從一張圖到全身動作</h2>
+          <p>
+            可選步驟。使用自己的本機或雲端圖片編輯服務，需相容 multipart 與透明
+            PNG。只在你確認後送出圖片、畫風與外觀描述。服務可能按張計費。
+          </p>
+          <label
+            >圖片編輯端點<input id="endpoint" autocomplete="off" placeholder="https://…/v1/images/edits"
+          /></label>
+          <div class="row">
+            <button id="local">本機範例</button><button id="cloud">OpenAI 端點</button>
+          </div>
+          <div class="pair">
+            <label>模型<input id="model" value="gpt-image-1.5" /></label
+            ><label
+              >API 金鑰<input
+                type="password"
+                id="token"
+                autocomplete="off"
+                placeholder="本次使用，不保存"
+            /></label>
+          </div>
+          <label
+            >畫風與服裝<input
+              id="style"
+              maxlength="100"
+              value="保留參考圖的畫風、服裝與自然比例"
+              list="styles"
+          /></label>
+          <datalist id="styles">
+            <option value="細膩彩鉛插畫，自然比例"></option>
+            <option value="手繪動畫，自然比例"></option>
+            <option value="寫實插畫，自然比例"></option>
+          </datalist>
+          <h3>第一步　確認待命定稿</h3>
+          <button id="draft">用參考圖生成 1 張定稿</button>
+          <p>也可以沿用自己的待命圖。請先檢查臉型、衣著與比例，再製作其餘姿勢。</p>
+          <label class="inline"
+            ><input type="checkbox" id="approved" />我確認目前的待命圖可作為動作參考</label
+          >
+          <h3>第二步　用這張定稿完成其他動作</h3>
+          <div class="row">
+            <button class="accent" id="fill">生成缺少的畫格</button><button id="redo">重做所選格</button>
+          </div>
+          <p id="count"></p>
+          <button id="stop" hidden>停止生成</button>
+        </section>
+        <section class="page" id="shelf" hidden>
+          <h2>我的角色庫</h2>
+          <p>每次儲存都會保留新的版本。套用只改變上方連線的外觀。</p>
+          <div class="row">
+            <button data-open="pack">匯入 .companion</button><button id="undo">復原上次套用</button
+            ><button id="reset">還原內建外觀</button>
+          </div>
+          <input id="pack" hidden type="file" accept=".companion" />
+          <div id="entries"></div>
+          <button id="template">載入此服務的八格示範</button>
+          <p>匯出只含名稱、動作圖像及取景資料。立繪本身可以辨識角色，分享前請確認素材權利。</p>
+        </section>
+      </div>
+    </main>
+    <footer>
+      <div id="status" role="status">在本機製作。尚未套用任何變更。</div>
+      <div class="row">
+        <button id="save">存入角色庫</button><button id="apply" class="accent">儲存並套用</button>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -3,6 +3,7 @@ const $ = (s) => document.querySelector(s),
   call = window.adc.call;
 const pet = new URLSearchParams(location.search).get('pet');
 const names = { ahc: 'AHC', hermes: 'Hermes' };
+const looks = {};
 const demoNames = { ahc: '藍璃', hermes: '何曦' };
 const labels = {
   idle: '待命',
@@ -69,8 +70,12 @@ function update(m) {
   const state = m.listening === a ? 'listening' : v.state;
   const describe = (s) => labels[s];
   const avatar = $(pet ? '#figure' : '#portrait');
-  window.paintCharacter(avatar, a, state, m.speaking === a);
-  const title = m.mode[a] === 'demo' ? names[a] + ' · ' + demoNames[a] : names[a];
+  window.paintCharacter(avatar, a, state, m.speaking === a, { pack: looks[a] });
+  const title = looks[a]
+    ? names[a] + ' · ' + looks[a].name
+    : m.mode[a] === 'demo'
+      ? names[a] + ' · ' + demoNames[a]
+      : names[a];
   if (pet) {
     avatar.setAttribute('aria-label', '開啟 ' + title + ' 工作面板');
     show(
@@ -354,6 +359,7 @@ if (pet) {
     f.reset();
     editing = null;
   };
+  $('#studio').onclick = () => call('studio');
   $('#setup').onclick = async () => {
     editing = agent;
     f.reset();
@@ -373,5 +379,9 @@ if (pet) {
     else show($('#problem'), '請檢查來源、工作身分及權杖。工作進行中或結果待確認時不可切換。');
   };
 }
+window.adc.appearance((a, pack) => {
+  looks[a] = pack;
+  if (model) update(model);
+});
 window.adc.view(update);
 window.addEventListener('load', () => call('ready'), { once: true });

@@ -24,6 +24,24 @@
     },
   };
   // Number pairs are frame index and exposure in ms. A zero exposure holds.
+  window.demoPoses = async (agent) => {
+    const config = characters[agent];
+    const sheets = await Promise.all(
+      config.sheets.map(async (file) => {
+        const img = new Image();
+        img.src = new URL(file, base).href;
+        await img.decode();
+        return img;
+      })
+    );
+    return config.feet.map((x, i) => {
+      const c = document.createElement('canvas');
+      c.width = 316;
+      c.height = 1086;
+      c.getContext('2d').drawImage(sheets[Math.floor(i / 4)], x - 158, 0, 316, 1086, 0, 0, 316, 1086);
+      return c;
+    });
+  };
   const clips = {
     idle: [[0, 0]],
     offline: [[0, 0]],
@@ -70,6 +88,18 @@
   }
   function frame(p, index) {
     const { el, config, layers } = p;
+    if (config.frames) {
+      const i = config.frames[index] ? index : 0;
+      if (p.index !== i) {
+        const [x, y, side] = config.frames[i].face;
+        p.stage.setAttribute('viewBox', p.face ? [x, y, side, side].join(' ') : '0 0 512 896');
+        for (const [n, layer] of layers.entries())
+          if (layer) layer.setAttribute('visibility', n === i ? 'visible' : 'hidden');
+        p.index = i;
+        el.dataset.frame = String(i);
+      }
+      return;
+    }
     const sheet = index < 4 ? 0 : 1;
     const x = p.face ? config.face[index] - config.side / 2 : config.feet[index] - 158;
     const y = p.face ? config.top : 0;
@@ -104,7 +134,33 @@
     }
     advance(0);
   }
-  function mount(el, agent, face) {
+  function mount(el, agent, face, pack) {
+    if (pack) {
+      const stage = svg('svg', { class: 'cel', 'aria-hidden': 'true', overflow: 'hidden' });
+      const layers = pack.frames.map((f) => {
+        if (!f) return null;
+        const layer = svg('image', { width: 512, height: 896, visibility: 'hidden', href: f.src });
+        stage.append(layer);
+        return layer;
+      });
+      el.replaceChildren(stage);
+      el.classList.add('companion-art');
+      el.classList.toggle('full', !face);
+      el.dataset.companionAgent = el.dataset.portrait = agent;
+      el.dataset.version = pack.id;
+      const p = {
+        el,
+        agent,
+        face,
+        stage,
+        config: { frames: pack.frames, delay: 4600 },
+        layers,
+        version: pack.id,
+      };
+      players.set(el, p);
+      return p;
+    }
+    delete el.dataset.version;
     const config = characters[agent],
       w = face ? config.side : 316,
       h = face ? config.side : 1086;
@@ -132,18 +188,29 @@
     if (!el || !Object.hasOwn(characters, agent)) return;
     const face = el.id === 'portrait' || options.face === true;
     let p = players.get(el);
-    if (!p || p.agent !== agent || p.face !== face) {
+    if (!p || p.agent !== agent || p.face !== face || p.version !== options.pack?.id) {
       clearTimeout(p?.timer);
-      p = mount(el, agent, face);
+      p = mount(el, agent, face, options.pack);
     }
     state = Object.hasOwn(clips, state) ? state : 'idle';
     const mode = speaking && state !== 'offline' ? 'speaking' : state;
     el.dataset.companionState = state;
     el.dataset.companionSpeaking = String(mode === 'speaking');
+    if (Number.isInteger(options.pose) && options.pack) {
+      clearTimeout(p.timer);
+      p.mode = null;
+      frame(p, options.pose);
+      return;
+    }
     if (p.mode !== mode || options.replay) {
       p.mode = mode;
       play(p);
     }
+  };
+  window.stopCharacter = (el) => {
+    const p = players.get(el);
+    if (p) clearTimeout(p.timer);
+    players.delete(el);
   };
   function refresh() {
     for (const p of players.values()) play(p);

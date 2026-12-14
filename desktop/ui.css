@@ -381,3 +381,12 @@ form > .primary {
 footer .row[hidden] {
   display: none !important;
 }
+
+@media (max-width: 430px) {
+  .brand small {
+    display: none;
+  }
+  .controls button {
+    padding: 5px 6px;
+  }
+}
