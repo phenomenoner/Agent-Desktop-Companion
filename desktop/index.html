@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'"
+    />
+    <title>伴桌 · Agent Desktop Companion</title>
+    <link rel="stylesheet" href="art.css" />
+    <link rel="stylesheet" href="ui.css" />
+    <script defer src="art.js"></script>
+    <script defer src="ui.js"></script>
+  </head>
+  <body>
+    <main id="pet" hidden>
+      <button id="bubble" title="展開工作面板"></button
+      ><button id="figure" aria-label="開啟對話"></button><button id="tag"></button>
+    </main>
+    <main id="panel" hidden>
+      <header>
+        <div class="brand"><b>✦</b> 伴桌 <small>COMPANION</small></div>
+        <div class="controls">
+          <button id="quiet" title="切換勿擾模式">勿擾</button
+          ><button id="setup" title="連線與設定">設定</button
+          ><button id="hide" aria-label="收合">×</button>
+        </div>
+      </header>
+      <nav>
+        <button id="ahc"><span class="dot"></span>AHC <small></small></button
+        ><button id="hermes"><span class="dot"></span>Hermes <small></small></button>
+      </nav>
+      <section id="identity">
+        <div id="portrait"></div>
+        <div class="grow">
+          <b id="who"></b>
+          <div id="what"></div>
+        </div>
+        <button id="again">同步</button>
+      </section>
+      <div id="notice" role="status"></div>
+      <div id="timeline" role="log" tabindex="0"></div>
+      <section id="decisions"></section>
+      <footer>
+        <div id="target"></div>
+        <textarea id="draft" rows="2" maxlength="6000" aria-label="訊息"></textarea>
+        <div class="row">
+          <button id="mic" title="按住滑鼠、空白鍵或 Enter 說話，放開結束，Esc 取消">按住說話</button
+          ><button id="speak">朗讀</button>
+          <div class="grow"></div>
+          <button id="stop">停止</button><button id="send"></button>
+        </div>
+        <div id="feedback" aria-live="polite"></div>
+      </footer>
+      <dialog id="sheet">
+        <form id="settings">
+          <div class="row">
+            <h2 class="grow">連線與角色</h2>
+            <button type="button" id="dismiss">×</button>
+          </div>
+          <p>每個角色獨立設定。離線示範使用腳本，不會送出真實請求。</p>
+          <label
+            >服務模式<select name="mode">
+              <option value="demo">離線示範</option>
+              <option value="remote">已授權的服務</option>
+            </select></label
+          >
+          <div id="remote">
+            <label
+              >服務來源（不含路徑）<input
+                name="origin"
+                placeholder="https://host 或 http://127.0.0.1:埠"
+            /></label>
+            <label>設定名稱 / Profile<input name="profile" value="default" /></label>
+            <label><span id="bindingLabel"></span><input name="task" /></label>
+            <div id="ahcFields">
+              <label>世代<input type="number" min="1" name="generation" /></label
+              ><label>目標摘要雜湊<input name="goal" /></label
+              ><label>MCP 路徑<input name="path" value="/mcp" /></label>
+              <label
+                >指定續接聊天室（選填）<input
+                  name="routeDigest"
+                  autocomplete="off"
+                  spellcheck="false"
+                  pattern="[a-f0-9]{64}"
+                  placeholder="服務端路由 SHA-256，小寫 64 碼"
+              /></label>
+              <small>指定後只允許續接。任務時間軸仍由工作階段共用。</small>
+            </div>
+            <label id="runField">既有 Run ID（可選）<input name="runId" /></label>
+            <label>服務權杖<input type="password" name="readToken" autocomplete="off" /></label>
+            <label id="opField"
+              >AHC 操作員權杖（可選）<input type="password" name="operatorToken" autocomplete="off"
+            /></label>
+            <p>變更服務時請重新輸入權杖。只存於 Windows 加密儲存區，已儲存的值不會回填。</p>
+            <label><input type="checkbox" name="write" /> 允許手動送出工作與控制請求</label>
+          </div>
+          <p id="problem"></p>
+          <button class="primary">儲存並連線</button>
+        </form>
+      </dialog>
+      <dialog id="confirm">
+        <h2 id="ctitle"></h2>
+        <p id="cdetail"></p>
+        <div class="row">
+          <button id="back">取消</button><button id="yes" class="primary">確認</button>
+        </div>
+      </dialog>
+    </main>
+  </body>
+</html>

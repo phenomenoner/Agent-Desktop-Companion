@@ -1,0 +1,83 @@
+.companion-art {
+  position: relative;
+  flex-shrink: 1;
+}
+.cel {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+#figure.companion-art {
+  width: 85%;
+  height: 84%;
+  min-height: 0;
+  filter: drop-shadow(0 2px 2px #28171540);
+}
+#pet #bubble,
+#pet #tag {
+  flex: none;
+}
+#pet #bubble {
+  margin-bottom: 2px;
+}
+#pet #tag {
+  max-width: 100%;
+  line-height: 1.4;
+  font-size: clamp(11px, 6vw, 13px);
+  background: #133f46;
+  color: #fffaf0;
+  border: 1px solid #ffe0a7;
+  padding: 4px 9px;
+}
+.hermes #pet #tag {
+  background: #683649;
+}
+#pet #tag:hover {
+  background: var(--accent);
+}
+#portrait.companion-art {
+  width: 54px;
+  height: 54px;
+  flex: none;
+  border-radius: 50%;
+  background: #d6f2ed;
+  box-shadow: 0 0 0 1px #4d847f;
+}
+.hermes #portrait.companion-art {
+  background: #ffe2d0;
+  box-shadow: 0 0 0 1px #b67768;
+}
+#portrait .cel {
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+#pet:has([data-companion-state='offline']) #tag {
+  background: #533514;
+  border-color: #ffc05d;
+  color: #fff6e6;
+}
+[data-companion-state='offline']::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 1px;
+  width: 15px;
+  height: 15px;
+  border: 2px solid white;
+  border-radius: 50%;
+  box-shadow: 0 1px 3px #48261759;
+  background: linear-gradient(135deg, transparent 42%, #653809 43% 56%, transparent 57%) #ffbd50;
+}
+.full[data-companion-state='offline']::after {
+  right: 25%;
+  bottom: 12%;
+}
+nav button.disconnected .dot {
+  background: #ffbe4e !important;
+  box-shadow: 0 0 0 1px #ac671d;
+}
+nav button.disconnected small {
+  color: #804309;
+}

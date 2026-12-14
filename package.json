@@ -1,0 +1,25 @@
+{
+  "name": "agent-desktop-companion",
+  "version": "0.7.0",
+  "description": "Two illustrated Windows desktop companions for AHC and Hermes, with a built-in offline demo.",
+  "private": true,
+  "main": "host/main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test tests/*.test.cjs",
+    "smoke": "electron . --adc-test",
+    "test:preview": "electron tests/preview.cjs"
+  },
+  "devDependencies": {
+    "electron": "43.2.0"
+  },
+  "author": "phenomenoner",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/phenomenoner/Agent-Desktop-Companion.git"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}
