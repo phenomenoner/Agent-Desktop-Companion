@@ -1,7 +1,7 @@
 {
   "name": "agent-desktop-companion",
   "version": "0.7.0",
-  "description": "Two illustrated Windows desktop companions for AHC and Hermes, with a built-in offline demo.",
+  "description": "A Windows desktop client for AHC and Hermes with animated task status, approvals and an offline demo.",
   "private": true,
   "main": "host/main.cjs",
   "scripts": {

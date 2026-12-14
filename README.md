@@ -2,31 +2,31 @@
 
 # 伴桌 · Agent Desktop Companion
 
-**讓 AI 助理走出對話框。** 璃璃低頭寫筆記，何曦抬手打招呼。餘光瞄一眼，就知道誰還在忙、誰已經收工。
+**把 AHC 與 Hermes 帶到 Windows 桌面。** 用餘光看進度，等 Agent 需要你做決定時，點一下就能回到對話。
 
-![伴桌的兩位全身角色在桌面待命、寫筆記，完成時輪流揮手](docs/media/companion.gif)
+![伴桌以全身角色動畫呈現 AHC 與 Hermes 的工作狀態](docs/media/companion.gif)
 
 <p align="center">
-  <a href="#第一次見面">快速開始</a>　·　
+  <a href="#快速開始">快速開始</a>　·　
   <a href="https://github.com/phenomenoner/Agent-Desktop-Companion/archive/refs/heads/main.zip">下載原始碼 ZIP</a>　·　
   <a href="docs/connections.md">串接自己的 Agent</a>　·　
   <a href="LICENSE">MIT 授權</a>
 </p>
 
-## 把工作交給她們，留住自己的專注力
+## 一眼看進度，點一下接手
 
-寫程式到一半，把測試結果交給 **璃璃 Lyria（AHC）**，再請 **何曦 Lady H（Hermes）** 整理會議筆記。繼續寫你的程式。等桌角的狀態變成「等你回覆」，點一下角色，直接在工作面板做決定。
+讓 **AHC** 檢查測試結果，同時請 **Hermes** 整理會議筆記。你可以繼續寫程式，桌角的角色會在工作時低頭寫字、完成時揮手。看到「等你回覆」，點開面板就能核准操作或補充指示。
 
-- **一人一份工作。** 兩個獨立桌面角色，各自顯示進度。切換分頁時，草稿會留在原本的對話。
+- **兩個服務，各有進度。** 可單獨連接 AHC MCP 或 Hermes Runs API，也能同時使用。切換分頁時，草稿會留在原本的對話。
 - **想出聲，或想安靜都行。** 按住說話，放開後先改文字再送出。需要專心時，開啟勿擾，收起氣泡和朗讀。
 - **自己安排桌面。** 拖曳角色到喜歡的位置，右鍵調整大小、置頂或滑鼠穿透。離線時保留原色，用狀態標籤提示。
 - **每次遠端操作都由你確認。** 先以唯讀模式接上自己的服務。啟用操作後，送出前仍有確認視窗。回執不明時會暫停寫入。
 
-## 第一次見面
+## 快速開始
 
-**只想看看她們怎麼動？** [下載 ZIP](https://github.com/phenomenoner/Agent-Desktop-Companion/archive/refs/heads/main.zip) 並完整解壓縮，用瀏覽器開啟 [preview/index.html](preview/index.html)。七種動作、全身與臉部特寫都能切換。這一頁不用安裝 Node.js，也不會連線到 Agent。
+**先看看狀態動畫？** [下載 ZIP](https://github.com/phenomenoner/Agent-Desktop-Companion/archive/refs/heads/main.zip) 並完整解壓縮，用瀏覽器開啟 [preview/index.html](preview/index.html)。七種動作、全身與臉部特寫都能切換。這一頁不用安裝 Node.js，也不會連線到 Agent。
 
-**想讓她們住進 Windows 桌面？** 準備 Git、Node.js 22.12 以上及 npm，在 PowerShell 執行下列指令。已解壓縮的讀者可在專案根目錄直接執行最後兩行。
+**準備在 Windows 上使用伴桌？** 準備 Git、Node.js 22.12 以上及 npm，在 PowerShell 執行下列指令。已解壓縮的讀者可在專案根目錄直接執行最後兩行。
 
 ```powershell
 git clone https://github.com/phenomenoner/Agent-Desktop-Companion.git
@@ -37,17 +37,19 @@ npm start
 
 首次安裝與啟動需要網路下載依賴和 Electron。第一次開啟預設為**離線示範**，使用內建腳本，不需要 API 金鑰、WSL 或模型額度。桌面介面使用繁體中文。
 
-## 試一次，就懂了
+## 離線示範｜試試核准與追問
 
-<img align="right" src="docs/media/demo.png" width="280" alt="伴桌示範面板中，璃璃正在等待使用者核准產生摘要">
+這段示範用作者的兩位 Agent **藍璃**（AHC）和 **何曦**（Hermes）呈現工作流程。連接自己的服務後，面板會顯示服務名稱和你的工作識別。
 
-### 01　璃璃等你點頭
+<img align="right" src="docs/media/demo.png" width="280" alt="AHC 離線示範中，工作面板顯示待核准的摘要請求">
 
-選擇 **AHC**，輸入「幫我檢查測試結果」。看她開始寫筆記，接著詢問能否產生摘要。按「核准一次」，你可以先取消，再確認。完成後她會朝你揮手。
+### 01　AHC 等待核准
 
-### 02　何曦等你補一句
+選擇 **AHC**，輸入「幫我檢查測試結果」。等面板詢問能否產生範例摘要，按「核准一次」。你可以先取消，再重新核准並確認。工作完成時，桌面角色會揮手。
 
-切到 **Hermes**，輸入「整理筆記」。等她問你想看哪個重點，回答「待辦事項」。兩邊的進度都留在各自的分頁。
+### 02　Hermes 追問重點
+
+切到 **Hermes**，輸入「整理筆記」。等面板詢問摘要重點，回答「待辦事項」。兩邊的進度都留在各自的分頁。
 
 ### 03　留一個乾淨的桌面
 

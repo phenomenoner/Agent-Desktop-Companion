@@ -2,12 +2,12 @@
 
 # Agent Desktop Companion · 伴桌
 
-**Give your AI agents a place on your desktop.** Lyria puts pen to paper. Lady H waves when she’s done. A glance at the corner of your screen tells you who’s still working.
+**Bring AHC and Hermes to your Windows desktop.** Follow progress out of the corner of your eye. When an agent needs a decision, click its character to pick up the conversation.
 
-![Lyria and Lady H take notes and wave as their work finishes](docs/media/companion.gif)
+![Animated desktop characters show AHC and Hermes working and waving on completion](docs/media/companion.gif)
 
 <p align="center">
-  <a href="#meet-the-pair">Quick start</a>　·　
+  <a href="#quick-start">Quick start</a>　·　
   <a href="https://github.com/phenomenoner/Agent-Desktop-Companion/archive/refs/heads/main.zip">Download source ZIP</a>　·　
   <a href="docs/connections.en.md">Connect your agents</a>　·　
   <a href="LICENSE">MIT license</a>
@@ -15,14 +15,14 @@
 
 ## Stay in the flow
 
-Hand a test report to **Lyria (AHC)** and meeting notes to **Lady H (Hermes)**. Go back to your editor. When one of them needs a decision, click her character to open the right conversation.
+Ask **AHC** to check test results while **Hermes** organizes meeting notes. Keep writing code. The characters take notes while work is underway and wave when it’s done. Click a waiting agent to approve an action or answer a question.
 
-- **Keep two jobs in sight.** Each companion has her own status. Switch tabs and your draft stays with its conversation.
+- **Two services, separate conversations.** Connect AHC MCP, the Hermes Runs API, or both. Switch tabs and your draft stays with its conversation.
 - **Speak when it suits you.** Hold to dictate, release to edit, then send. Quiet mode hides bubbles and silences read-aloud.
 - **Make room for your work.** Drag each character into place. Right-click to resize, pin or let clicks pass through. Offline companions stay in full color with a status label.
 - **Stay in control.** Start with read-only access. Once you enable writes, the app asks before each remote action. An uncertain receipt pauses further writes.
 
-## Meet the pair
+## Quick start
 
 **Just curious about the animation?** [Download the ZIP](https://github.com/phenomenoner/Agent-Desktop-Companion/archive/refs/heads/main.zip), extract the whole folder and open [preview/index.html](preview/index.html) in a browser. Select **English** to try seven poses and switch between full-body and close-up views. The preview needs no Node.js installation or agent connection.
 
@@ -37,17 +37,19 @@ npm start
 
 Initial setup needs internet access for dependencies and Electron. The first launch opens a **scripted offline demo** with no API keys, WSL or model usage. The desktop controls are in Traditional Chinese. The walkthrough below includes the labels you’ll see.
 
-## Try both conversations
+## Offline demo · Approvals and follow-up questions
 
-<img align="right" src="docs/media/demo.png" width="280" alt="Lyria waiting for permission to prepare a sample summary in the offline demo">
+The demo uses the author’s agents, **藍璃** (AHC) and **何曦** (Hermes), as examples. When you connect your own services, the panel shows the service names and your task or session identifiers.
 
-### 01　Give Lyria the go-ahead
+<img align="right" src="docs/media/demo.png" width="280" alt="AHC requesting approval to prepare a sample summary in the offline demo">
 
-Choose **AHC**, type “Check the test results” and press **送出** (Send). Watch Lyria take notes. When she asks to prepare a sample summary, select **核准一次** (Approve once). Try **取消** (Cancel), then approve and choose **確認** (Confirm). She waves when she’s finished.
+### 01　Approve an AHC action
 
-### 02　Give Lady H a little direction
+Choose **AHC**, type “Check the test results” and press **送出** (Send). When the panel asks permission to prepare a sample summary, select **核准一次** (Approve once). Try **取消** (Cancel), then approve again and choose **確認** (Confirm). The character waves when the task is done.
 
-Switch to **Hermes** and send “Organize my notes.” When she asks which part to focus on, type “Action items” and click **回答** (Reply). Both tabs keep their own progress.
+### 02　Answer a Hermes question
+
+Switch to **Hermes** and send “Organize my notes.” When prompted for a focus, type “Action items” and click **回答** (Reply). Both tabs keep their own progress.
 
 ### 03　Take back the space
 

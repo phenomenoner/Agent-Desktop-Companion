@@ -30,8 +30,25 @@ module.exports = async ({ panel, pets, report, sync, lock, wake }) => {
       )
     );
     assert.equal(state(id), 'idle');
+    const service = id === 'ahc' ? 'AHC' : 'Hermes';
+    const alias = id === 'ahc' ? '藍璃' : '何曦';
+    const tag = () => win.webContents.executeJavaScript("document.querySelector('#tag').textContent");
+    assert.ok((await tag()).startsWith(service + ' · ' + alias));
+    // Exercise the renderer with a synthetic remote frame. Both adapters stay offline.
+    const frame = report();
+    frame.selected = id;
+    frame.mode[id] = 'remote';
+    frame.states[id].label = 'sample-profile';
+    win.webContents.send('view', frame);
+    panel.webContents.send('view', frame);
+    await until(async () => (await tag()) === service + ' · 待命');
+    assert.equal(await run("document.querySelector('#who').textContent"), service + '  ·  sample-profile');
+    win.webContents.send('view', report());
+    sync();
+    await until(async () => (await tag()).includes(alias));
   }
   await until(() => run("document.querySelector('#send').dataset.action==='start'"));
+  assert.ok(await run("document.querySelector('#who').textContent.startsWith('AHC · 藍璃')"));
   await send('幫我檢查測試結果');
   await until(() => run("!!document.querySelector('#decisions .primary')"));
   assert.equal(state('ahc'), 'waiting');

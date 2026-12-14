@@ -6,7 +6,7 @@
     http-equiv="Content-Security-Policy"
     content="default-src 'none'; img-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; base-uri 'none'"
   />
-  <title>伴桌 · 角色動作預覽</title>
+  <title>伴桌 · 動畫示範預覽</title>
   <link rel="stylesheet" href="../desktop/art.css" />
   <style>
     * {
@@ -131,7 +131,7 @@
   </style>
   <main>
     <header>
-      <h1>伴桌 · 角色動作</h1>
+      <h1>伴桌 · 動畫示範</h1>
       <div>
         <button id="language">English</button>
         <button id="zoom" type="button" aria-pressed="false">臉部特寫</button>
@@ -140,13 +140,13 @@
     <section>
       <article class="ahc">
         <div aria-hidden="true"></div>
-        <h2>璃璃</h2>
-        <small>LYRIA · AHC</small>
+        <h2>AHC</h2>
+        <small>示範角色 · 藍璃</small>
       </article>
       <article class="hermes">
         <div aria-hidden="true"></div>
-        <h2>何曦</h2>
-        <small>LADY H · HERMES</small>
+        <h2>Hermes</h2>
+        <small>示範角色 · 何曦</small>
       </article>
     </section>
     <nav aria-label="選擇動作"></nav>
@@ -161,7 +161,9 @@
     };
     if (english) {
       document.documentElement.lang = 'en';
-      document.title = document.querySelector('h1').textContent = 'Companion Studio';
+      document.title = document.querySelector('h1').textContent = 'Companion Demo';
+      document.querySelector('.ahc small').textContent = 'Demo · 藍璃';
+      document.querySelector('.hermes small').textContent = 'Demo · 何曦';
       document.querySelector('nav').setAttribute('aria-label', 'Choose a pose');
       document.querySelector('p').textContent =
         'Choose a pose. The preview runs locally and sends no tasks.';

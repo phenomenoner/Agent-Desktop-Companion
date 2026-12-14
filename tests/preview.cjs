@@ -16,6 +16,13 @@ app
     for (const lang of ['zh-Hant', 'en']) {
       await w.loadFile(path.resolve('preview', 'index.html'), { query: { lang } });
       assert.equal(await run('document.documentElement.lang'), lang);
+      assert.deepEqual(await run("Array.from(document.querySelectorAll('article h2'), e => e.textContent)"), [
+        'AHC', 'Hermes',
+      ]);
+      const prefix = lang === 'en' ? 'Demo' : '示範角色';
+      assert.deepEqual(await run("Array.from(document.querySelectorAll('article small'), e => e.textContent)"), [
+        prefix + ' · 藍璃', prefix + ' · 何曦',
+      ]);
       assert.equal(await run('document.querySelectorAll("nav button").length'), 7);
       await run(`Promise.all([...document.querySelectorAll('svg image')].map(el=>{
       const img=new Image(); img.src=el.href.baseVal; return img.decode();

@@ -3,7 +3,7 @@ const $ = (s) => document.querySelector(s),
   call = window.adc.call;
 const pet = new URLSearchParams(location.search).get('pet');
 const names = { ahc: 'AHC', hermes: 'Hermes' };
-const identity = { ahc: '璃璃', hermes: '何曦' };
+const demoNames = { ahc: '藍璃', hermes: '何曦' };
 const labels = {
   idle: '待命',
   thinking: '等待受理',
@@ -70,8 +70,8 @@ function update(m) {
   const describe = (s) => labels[s];
   const avatar = $(pet ? '#figure' : '#portrait');
   window.paintCharacter(avatar, a, state, m.speaking === a);
+  const title = m.mode[a] === 'demo' ? names[a] + ' · ' + demoNames[a] : names[a];
   if (pet) {
-    const title = identity[a] + ' ' + names[a];
     avatar.setAttribute('aria-label', '開啟 ' + title + ' 工作面板');
     show(
       $('#tag'),
@@ -92,7 +92,7 @@ function update(m) {
     $('#' + id).classList.toggle('disconnected', m.states[id].state === 'offline');
     show($('#' + id + ' small'), describe(m.states[id].state));
   }
-  show($('#who'), identity[a] + ' · ' + names[a] + '  ·  ' + v.label);
+  show($('#who'), title + '  ·  ' + v.label);
   $('#who').title = $('#who').textContent;
   show(
     $('#what'),

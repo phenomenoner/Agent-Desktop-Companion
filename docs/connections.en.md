@@ -11,7 +11,7 @@ Companion is a Windows client. Bring a compatible service you’re authorized to
 3. Enter the fields below and the service token (**服務權杖**). Leave the write checkbox **unchecked**. Select **儲存並連線** (Save and connect). Verify the task and sync status in the panel.
 4. To allow changes, reopen settings, re-enter the tokens and check **允許手動送出工作與控制請求**. Each remote action requires confirmation and may create records or incur charges. Available actions depend on permissions and current task state.
 
-| | Lyria · AHC | Lady H · Hermes |
+| | AHC MCP | Hermes Runs API |
 | --- | --- | --- |
 | Protocol | MCP with AHC task tools, default path `/mcp` | Hermes Runs API with `/v1/capabilities` |
 | Identity | Task ID, positive generation number (世代) and goal digest (目標摘要雜湊). The digest distinguishes local records | Session ID. Supply the matching Run ID to inspect an existing run |
